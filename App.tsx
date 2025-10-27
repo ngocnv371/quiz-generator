@@ -68,7 +68,7 @@ export default function App(): React.ReactElement {
                 >
                   {isLoading ? (
                     <>
-                      <Spinner />
+                      <Spinner className="text-white" />
                       Generating...
                     </>
                   ) : (
