@@ -1,0 +1,5 @@
+{
+  "name": "AI Quiz Generator",
+  "description": "An application for teachers to automatically generate quizzes from text content. Users can upload a text file or paste content, configure the number and type of questions (True/False, Multiple Choice), and export the generated quiz to a JSON file.",
+  "requestFramePermissions": []
+}
