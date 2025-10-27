@@ -1,6 +1,6 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
-import type { Quiz, Question, TrueFalseQuestion } from '../types';
+import type { Quiz, Question, TrueFalseQuestion, MultipleChoiceQuestion } from '../types';
 
 const API_KEY = process.env.API_KEY;
 
@@ -82,14 +82,26 @@ export async function generateQuiz(
   const parsedResponse = JSON.parse(rawJson);
 
   // Post-process to conform to stricter types (e.g., boolean for True/False answer)
+  // FIX: Safely parse and construct question objects to ensure they match the defined types.
+  // This prevents type mismatches that can cause errors in other components.
   const processedQuestions = parsedResponse.questions.map((q: any): Question => {
     if (q.type === 'true-false') {
-      return {
-        ...q,
+      const question: TrueFalseQuestion = {
+        type: 'true-false',
+        questionText: q.questionText,
         answer: q.answer.toLowerCase() === 'true',
-      } as TrueFalseQuestion;
+      };
+      return question;
     }
-    return q;
+    
+    // Assume multiple-choice for any other type
+    const question: MultipleChoiceQuestion = {
+      type: 'multiple-choice',
+      questionText: q.questionText,
+      options: q.options || [], // Ensure options is always an array
+      answer: q.answer,
+    };
+    return question;
   });
 
   return { questions: processedQuestions };
