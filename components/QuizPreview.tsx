@@ -60,9 +60,9 @@ const QuestionCard = ({ question, index, isAnimated }: QuestionCardProps) => {
 
 
 export default function QuizPreview({ quiz }: QuizPreviewProps): React.ReactElement {
-  // FIX: Explicitly typing useState to ensure `isAnimated` is always a boolean.
+  // FIX: Let TypeScript infer the type of `isAnimated` from its initial value.
   // This resolves a TypeScript error where `isAnimated` was being inferred as `any`.
-  const [isAnimated, setIsAnimated] = useState<boolean>(false);
+  const [isAnimated, setIsAnimated] = useState(false);
 
   // Trigger animation after component mounts or when quiz changes
   useEffect(() => {

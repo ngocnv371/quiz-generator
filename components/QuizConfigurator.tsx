@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 interface QuizConfiguratorProps {
@@ -6,6 +5,8 @@ interface QuizConfiguratorProps {
   setNumQuestions: (num: number) => void;
   questionTypeRatio: number;
   setQuestionTypeRatio: (ratio: number) => void;
+  language: string;
+  setLanguage: (lang: string) => void;
   disabled: boolean;
 }
 
@@ -41,6 +42,8 @@ export default function QuizConfigurator({
   setNumQuestions,
   questionTypeRatio,
   setQuestionTypeRatio,
+  language,
+  setLanguage,
   disabled
 }: QuizConfiguratorProps): React.ReactElement {
   
@@ -55,6 +58,25 @@ export default function QuizConfigurator({
         2. Configure Quiz
       </h2>
       <div className="space-y-6">
+        <div>
+            <label htmlFor="language-select" className="font-medium text-gray-700 block mb-2">Language</label>
+            <select
+                id="language-select"
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+                disabled={disabled}
+                className="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 bg-white disabled:bg-gray-100"
+            >
+                <option value="English">English</option>
+                <option value="Spanish">Spanish</option>
+                <option value="French">French</option>
+                <option value="German">German</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Korean">Korean</option>
+                <option value="Mandarin Chinese">Mandarin Chinese</option>
+                <option value="Vietnamese">Vietnamese</option>
+            </select>
+        </div>
         <Slider
             label="Number of Questions"
             value={numQuestions}

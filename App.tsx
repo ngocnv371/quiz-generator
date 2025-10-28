@@ -12,6 +12,7 @@ export default function App(): React.ReactElement {
   const [sourceText, setSourceText] = useState<string>('');
   const [numQuestions, setNumQuestions] = useState<number>(10);
   const [questionTypeRatio, setQuestionTypeRatio] = useState<number>(50); // % of True/False
+  const [language, setLanguage] = useState<string>('English');
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +28,7 @@ export default function App(): React.ReactElement {
     setQuiz(null);
 
     try {
-      const generatedQuiz = await generateQuiz(sourceText, numQuestions, questionTypeRatio);
+      const generatedQuiz = await generateQuiz(sourceText, numQuestions, questionTypeRatio, language);
       setQuiz(generatedQuiz);
     } catch (e) {
       console.error(e);
@@ -35,7 +36,7 @@ export default function App(): React.ReactElement {
     } finally {
       setIsLoading(false);
     }
-  }, [sourceText, numQuestions, questionTypeRatio]);
+  }, [sourceText, numQuestions, questionTypeRatio, language]);
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800 font-sans">
@@ -56,6 +57,8 @@ export default function App(): React.ReactElement {
                   setNumQuestions={setNumQuestions}
                   questionTypeRatio={questionTypeRatio}
                   setQuestionTypeRatio={setQuestionTypeRatio}
+                  language={language}
+                  setLanguage={setLanguage}
                   disabled={isLoading}
                 />
               </div>

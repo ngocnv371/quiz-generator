@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import type { Quiz, Question, TrueFalseQuestion, MultipleChoiceQuestion } from '../types';
 
@@ -47,7 +46,8 @@ const responseSchema = {
 export async function generateQuiz(
   sourceText: string,
   numQuestions: number,
-  trueFalseRatio: number
+  trueFalseRatio: number,
+  language: string,
 ): Promise<Quiz> {
   const multipleChoiceRatio = 100 - trueFalseRatio;
 
@@ -55,12 +55,13 @@ export async function generateQuiz(
     Based on the following source text, generate a quiz.
 
     **Instructions:**
-    1.  Create exactly ${numQuestions} questions.
-    2.  The question types should be approximately ${trueFalseRatio}% True/False and ${multipleChoiceRatio}% Multiple Choice.
-    3.  For Multiple Choice questions, provide exactly 4 distinct options.
-    4.  The answer for True/False questions must be a string 'true' or 'false'.
-    5.  The answer for Multiple Choice questions must exactly match one of the provided options.
-    6.  Ensure the questions are relevant to the provided text and test understanding.
+    1.  Generate the entire quiz (questions, options, and answers) in ${language}.
+    2.  Create exactly ${numQuestions} questions.
+    3.  The question types should be approximately ${trueFalseRatio}% True/False and ${multipleChoiceRatio}% Multiple Choice.
+    4.  For Multiple Choice questions, provide exactly 4 distinct options.
+    5.  The answer for True/False questions must be a string 'true' or 'false'.
+    6.  The answer for Multiple Choice questions must exactly match one of the provided options.
+    7.  Ensure the questions are relevant to the provided text and test understanding.
 
     **Source Text:**
     ---
